@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Bali Sisters - Minimal Vanilla JavaScript (Mobile Menu & Sticky Header)
+   Bali Sisters - Shared Vanilla JavaScript (Mobile Menu, Header, Emblem)
    ========================================================================== */
 (function () {
   'use strict';
@@ -43,6 +43,32 @@
 
     mobileNav.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', closeMenu);
+    });
+  }
+
+  // Top-Right Year of the Goat Blessing Popover Toggle
+  var zodiacBtn = document.getElementById('zodiac-emblem-btn');
+  var zodiacWrap = zodiacBtn ? zodiacBtn.closest('.zodiac-emblem-wrap') : null;
+  if (zodiacBtn && zodiacWrap) {
+    zodiacBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = zodiacWrap.classList.toggle('is-open');
+      zodiacBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!zodiacWrap.contains(e.target) && zodiacWrap.classList.contains('is-open')) {
+        zodiacWrap.classList.remove('is-open');
+        zodiacBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && zodiacWrap.classList.contains('is-open')) {
+        zodiacWrap.classList.remove('is-open');
+        zodiacBtn.setAttribute('aria-expanded', 'false');
+        zodiacBtn.focus();
+      }
     });
   }
 })();

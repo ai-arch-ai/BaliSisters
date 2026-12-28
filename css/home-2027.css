@@ -1,0 +1,741 @@
+/* ==========================================================================
+   Bali Sisters — 2027 Interactive Sanctuary Home Page Uplift
+   ========================================================================== */
+
+/* Top Scroll Reading Progress Hairline */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--green), #9be282);
+  z-index: 1200;
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+/* Scroll-Reveal Choreography (visible by default; enhanced when .js-ready is on html) */
+.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+
+/* ==========================================================================
+   2027 Cinematic Hero & Floating Glass Trust Dock
+   ========================================================================== */
+.hero-2027 {
+  position: relative;
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  overflow: hidden;
+  background-color: #1f221d;
+  padding-bottom: 3rem;
+}
+
+.hero-2027 .hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  transform: scale(1.01);
+  animation: heroAmbientZoom 22s ease-in-out infinite alternate;
+}
+
+@keyframes heroAmbientZoom {
+  0%   { transform: scale(1.0); }
+  100% { transform: scale(1.065); }
+}
+
+.hero-2027 .hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 35%, rgba(98, 177, 70, 0.20) 0%, transparent 50%),
+    linear-gradient(105deg, rgba(22, 25, 20, 0.88) 0%, rgba(28, 31, 26, 0.72) 52%, rgba(28, 31, 26, 0.36) 100%);
+}
+
+.hero-2027-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  padding: 4.25rem 0 3.5rem;
+}
+
+.live-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(10px);
+  color: #f3fbf0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.42rem 1rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1.35rem;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #7ef056;
+  box-shadow: 0 0 0 0 rgba(126, 240, 86, 0.7);
+  animation: statusPulse 2.2s infinite;
+}
+
+.status-dot.is-closed {
+  background-color: #f5c249;
+  animation: none;
+}
+
+@keyframes statusPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(126, 240, 86, 0.7); }
+  70%  { box-shadow: 0 0 0 8px rgba(126, 240, 86, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(126, 240, 86, 0); }
+}
+
+.hero-2027 h1 {
+  color: #ffffff;
+  font-size: clamp(2.25rem, 5.2vw, 3.55rem);
+  line-height: 1.14;
+  margin-bottom: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+.hero-2027 h1 em {
+  font-style: italic;
+  color: #a9e894;
+  font-weight: 500;
+}
+
+.hero-2027 .hero-lead {
+  font-size: clamp(1.06rem, 2vw, 1.22rem);
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 2rem;
+  max-width: 580px;
+}
+
+/* Floating Trust & Stats Dock */
+.trust-dock-wrap {
+  position: relative;
+  z-index: 10;
+  margin-top: -3rem;
+  margin-bottom: 1rem;
+}
+
+.trust-dock {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 46px rgba(32, 35, 29, 0.10);
+  padding: 1.35rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.15rem;
+}
+
+.trust-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.trust-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--green-soft);
+  color: var(--green-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.15rem;
+}
+
+.trust-stat-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.trust-stat-value {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.trust-stat-label {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Interactive "Find Your Ideal Massage" Wellness Matcher
+   ========================================================================== */
+.matcher-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-bottom: 1.35rem;
+}
+
+.filter-pill {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-main);
+  background-color: var(--bg-white);
+  border: 1.5px solid var(--border-warm);
+  border-radius: var(--radius-pill);
+  padding: 0.58rem 1.15rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.filter-pill:hover {
+  border-color: var(--green);
+  color: var(--green-deeper);
+  transform: translateY(-1px);
+}
+
+.filter-pill.is-active {
+  background-color: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(98, 177, 70, 0.28);
+}
+
+.matcher-banner {
+  max-width: 760px;
+  margin: 0 auto 2.25rem;
+  background: linear-gradient(135deg, #f3faef 0%, var(--bg-cream) 100%);
+  border: 1px solid var(--green-border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.35rem;
+  text-align: center;
+  font-size: 0.96rem;
+  color: var(--text-main);
+  transition: opacity 0.25s ease;
+}
+
+.matcher-banner strong {
+  color: var(--green-deeper);
+}
+
+/* 2027 Interactive Therapy Cards with Live Duration/Price Toggles */
+.therapy-card-2027 {
+  position: relative;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease, opacity 0.25s ease;
+}
+
+.therapy-card-2027:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(43, 43, 41, 0.09);
+  border-color: var(--green-border);
+}
+
+.therapy-card-2027.is-hidden {
+  display: none;
+}
+
+.therapy-card-2027.is-recommended {
+  border-color: var(--green);
+  box-shadow: 0 12px 30px rgba(98, 177, 70, 0.14);
+}
+
+.recommended-tag {
+  display: none;
+  position: absolute;
+  top: -11px;
+  right: 18px;
+  background-color: var(--green);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.75rem;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 10px rgba(98, 177, 70, 0.3);
+}
+
+.therapy-card-2027.is-recommended .recommended-tag {
+  display: inline-block;
+}
+
+/* Interactive Duration Selector Bar inside Card */
+.duration-selector-box {
+  background-color: var(--bg-warm);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.duration-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.duration-btn {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-warm);
+  border-radius: 8px;
+  padding: 0.32rem 0.65rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.duration-btn:hover {
+  border-color: var(--green);
+  color: var(--green-deeper);
+}
+
+.duration-btn.is-selected {
+  background-color: var(--charcoal);
+  border-color: var(--charcoal);
+  color: #ffffff;
+}
+
+.live-price-display {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.live-price-amount {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text-main);
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.live-price-amount.is-popping {
+  transform: scale(1.1);
+  color: var(--green-dark);
+}
+
+.live-price-unit {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Healing Pillars & Interactive Photo Gallery Mosaic + Lightbox
+   ========================================================================== */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.pillar-card {
+  background-color: var(--bg-warm);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.4rem 1.5rem;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--green-border);
+}
+
+.pillar-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pillar-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--green);
+  flex-shrink: 0;
+}
+
+.pillar-card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Interactive Photo Mosaic */
+.gallery-mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+}
+
+.gallery-item {
+  position: relative;
+  border: 0;
+  padding: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--bg-cream);
+  box-shadow: var(--shadow-sm);
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-item-wide {
+  grid-column: span 2;
+  aspect-ratio: 16 / 9;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-zoom-badge {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  background: rgba(30, 32, 28, 0.72);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-pill);
+  opacity: 0.88;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.gallery-item:hover .gallery-zoom-badge {
+  opacity: 1;
+  background: var(--green);
+}
+
+/* Fullscreen Lightbox Modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(18, 20, 17, 0.92);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.lightbox.is-open {
+  display: flex;
+}
+
+.lightbox-inner {
+  position: relative;
+  max-width: 960px;
+  width: 100%;
+  text-align: center;
+}
+
+.lightbox-img {
+  max-height: 76vh;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox-caption {
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 0.9rem;
+  font-size: 0.98rem;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.25rem;
+  transition: background-color 0.2s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+}
+
+.lightbox-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.85rem;
+}
+
+.lightbox-counter {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.88rem;
+}
+
+/* ==========================================================================
+   Interactive Swipeable Google Reviews Carousel
+   ========================================================================== */
+.reviews-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.reviews-badge-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-pill);
+  padding: 0.6rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.carousel-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.carousel-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-warm);
+  background-color: var(--bg-white);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.carousel-btn:hover {
+  background-color: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.reviews-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 88%;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+}
+
+.reviews-track::-webkit-scrollbar {
+  display: none;
+}
+
+.review-slide {
+  scroll-snap-align: start;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 1.65rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 1.35rem;
+}
+
+.carousel-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background-color: var(--border-warm);
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.carousel-dot.is-active {
+  width: 26px;
+  border-radius: var(--radius-pill);
+  background-color: var(--green);
+}
+
+/* ==========================================================================
+   Floating Mobile Quick-Book Bar & Desktop Back-to-Top
+   ========================================================================== */
+.mobile-sticky-bar {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 990;
+  background: rgba(43, 43, 41, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-pill);
+  padding: 0.5rem 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  transform: translateY(140%);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-sticky-bar.is-visible {
+  transform: translateY(0);
+}
+
+.mobile-sticky-call {
+  flex: 0.85;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 0.68rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.mobile-sticky-call:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.mobile-sticky-book {
+  flex: 1.15;
+  padding: 0.68rem 1rem;
+  font-size: 0.86rem;
+}
+
+/* Responsive Upgrades */
+@media (min-width: 640px) {
+  .reviews-track {
+    grid-auto-columns: calc(50% - 0.65rem);
+  }
+}
+
+@media (min-width: 768px) {
+  .trust-dock {
+    grid-template-columns: repeat(4, 1fr);
+    padding: 1.5rem 2rem;
+  }
+
+  .pillars-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .mobile-sticky-bar {
+    display: none;
+  }
+}
+
+@media (min-width: 992px) {
+  .hero-2027 {
+    min-height: 670px;
+  }
+
+  .reviews-track {
+    grid-auto-columns: calc(33.333% - 0.85rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-2027 .hero-bg,
+  .status-dot {
+    animation: none !important;
+  }
+  .js-ready .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

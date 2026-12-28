@@ -26,8 +26,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <!-- Shared Stylesheet -->
+  <!-- Shared & 2027 Uplift Stylesheets -->
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/home-2027.css">
 
   <!-- Local Business Structured Data -->
   <script type="application/ld+json">
@@ -70,6 +71,7 @@
   </script>
 </head>
 <body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Top Studio Details Bar -->
@@ -79,7 +81,6 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
         <a href="contact/">171 Bondi Road, Bondi NSW 2026</a>
       </span>
-      <!-- Update Opening Hours below if studio hours change -->
       <span class="top-bar-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         <span>Open 7 days, 10am &ndash; 7pm</span>
@@ -113,6 +114,32 @@
            class="btn btn-primary header-book-btn"
            target="_blank"
            rel="noopener noreferrer">Book Now</a>
+        <div class="zodiac-emblem-wrap">
+          <button type="button"
+                  id="zodiac-emblem-btn"
+                  class="zodiac-emblem-btn"
+                  aria-expanded="false"
+                  aria-controls="zodiac-popover"
+                  aria-label="2027 Year of the Goat blessing">
+            <img src="images/year-of-the-goat-2027.jpg"
+                 alt="2027 Year of the Goat botanical emblem"
+                 width="72"
+                 height="72">
+          </button>
+          <div id="zodiac-popover" class="zodiac-popover" role="region" aria-label="2027 Year of the Goat">
+            <img src="images/year-of-the-goat-2027.jpg"
+                 alt="Year of the Goat 2027 Balinese botanical medallion"
+                 class="zodiac-popover-img"
+                 width="172"
+                 height="172"
+                 loading="lazy">
+            <span class="zodiac-popover-eyebrow">2027 &bull; Year of the Goat</span>
+            <p class="zodiac-popover-text">
+              Wishing our Bondi community peace, gentle renewal, and radiant wellbeing in the year ahead.
+            </p>
+            <span class="zodiac-popover-signoff">Much love &amp; blessing, Bali Sisters x</span>
+          </div>
+        </div>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
           <span class="menu-toggle-bar"></span>
           <span class="menu-toggle-bar"></span>
@@ -145,8 +172,8 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero">
+    <!-- 2027 Cinematic Hero Section -->
+    <section class="hero-2027">
       <img src="images/hero-massage.jpg"
            alt="Relaxing Balinese hot stone massage with frangipani blossoms at Bali Sisters Bondi"
            class="hero-bg"
@@ -155,76 +182,92 @@
            fetchpriority="high">
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container">
-        <div class="hero-content">
-          <div class="hero-badge">Bondi Massage &amp; Healing Sanctuary &bull; Since 2018</div>
-          <h1>Authentic Balinese Massage &amp; Healing Therapy in Bondi</h1>
+        <div class="hero-2027-content">
+          <div class="live-status-pill">
+            <span id="studio-status-dot" class="status-dot" aria-hidden="true"></span>
+            <span id="studio-status-text">Open 7 Days in Bondi &bull; 10am &ndash; 7pm</span>
+          </div>
+          <h1>Authentic Balinese Massage &amp; <em>Healing Touch</em> in Bondi</h1>
           <p class="hero-lead">
-            Unwind in the heart of Bondi with traditional Balinese healing touch, acupressure, and all-natural organic oils tailored to restore your body and calm your mind.
+            Step off Bondi Road into a calm Balinese sanctuary. Three generations of traditional healing touch, prana acupressure, and pure organic oils tailored to your body.
           </p>
           <div class="hero-actions">
             <a href="https://www.fresha.com/a/bali-sisters-massage-and-healing-therapy-bondi-171-bondi-road-zsapb6cp/booking?menu=true"
                class="btn btn-primary btn-lg"
                target="_blank"
                rel="noopener noreferrer">Book Now</a>
-            <a href="massage-therapies/" class="btn btn-outline-light btn-lg">Explore Therapies</a>
-          </div>
-          <div class="hero-highlights">
-            <span class="hero-highlight-item"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <strong>4.8</strong> Rated on Google</span>
-            <span class="hero-highlight-item">100% Natural &amp; Organic Oils</span>
-            <span class="hero-highlight-item">171 Bondi Road, Bondi</span>
+            <a href="#treatment-matcher" class="btn btn-outline-light btn-lg">Find Your Massage &darr;</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Brief Intro: About Bali Sisters -->
-    <section class="section">
-      <div class="container">
-        <div class="split-grid">
-          <div class="media-frame">
-            <img src="images/bali-temple.jpg"
-                 alt="Ulun Danu Beratan water temple at sunrise in Bali, Indonesia"
-                 width="1024"
-                 height="683"
-                 loading="lazy"
-                 decoding="async">
+    <!-- Floating Glassmorphic Trust & Stats Dock -->
+    <div class="container trust-dock-wrap">
+      <div class="trust-dock reveal">
+        <div class="trust-stat">
+          <div class="trust-stat-icon" aria-hidden="true">&#9733;</div>
+          <div>
+            <div class="trust-stat-value">4.8 Stars</div>
+            <div class="trust-stat-label">Google Reviews Rating</div>
           </div>
-          <div class="split-content">
-            <span class="section-eyebrow">Welcome to Bali Sisters</span>
-            <h2>About Bali Sisters</h2>
-            <p>
-              Welcome to Bali Sisters, the ultimate destination for a relaxing and rejuvenating massage in Bondi. We are a proud family business serving Bondi and Sydney locals since 2018. We are professional and caring massage therapists who are passionate about helping you feel your best.
-            </p>
-            <p>
-              Bali Sisters offer a variety of <a href="massage-therapies/">massage therapies</a> at our Bondi studio including Balinese massage, remedial massage, deep tissue massage, reflexology, hot stone massage, aromatherapy, foot massage and neck massages. We also have body scrubs and different packages to suit your needs. Whether you want to ease stress, tension, pain or injury, we have the perfect massage for you.
-            </p>
-            <p>
-              Our massage studio is located in the heart of Bondi, close to the beach, shops and cafes. You can easily book an appointment online or by phone, and enjoy our peaceful and clean massage studio. <a href="gift-vouchers/">Gift Vouchers</a> are also available. Come visit us and experience our healing touch.
-            </p>
-            <div class="split-actions">
-              <a href="https://www.fresha.com/a/bali-sisters-massage-and-healing-therapy-bondi-171-bondi-road-zsapb6cp/booking?menu=true"
-                 class="btn btn-primary"
-                 target="_blank"
-                 rel="noopener noreferrer">Book Now</a>
-              <a href="our-story/" class="btn btn-outline">Read Our Story</a>
-            </div>
+        </div>
+        <div class="trust-stat">
+          <div class="trust-stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="trust-stat-value">Since 2018</div>
+            <div class="trust-stat-label">Balinese Family Healers</div>
+          </div>
+        </div>
+        <div class="trust-stat">
+          <div class="trust-stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.4 0L12 2.7z"/></svg>
+          </div>
+          <div>
+            <div class="trust-stat-value">100% Organic</div>
+            <div class="trust-stat-label">All-Natural Essential Oils</div>
+          </div>
+        </div>
+        <div class="trust-stat">
+          <div class="trust-stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </div>
+          <div>
+            <div class="trust-stat-value">171 Bondi Rd</div>
+            <div class="trust-stat-label">Moments from Bondi Beach</div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- Featured Massage Therapies Preview -->
-    <section class="section section-warm">
+    <!-- Interactive "Find Your Ideal Massage" Wellness Matcher -->
+    <section id="treatment-matcher" class="section section-warm">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Our Treatments</span>
-          <h2 class="section-title">Massage Therapy</h2>
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Interactive Treatment Finder</span>
+          <h2 class="section-title">How Would You Like to Feel Today?</h2>
           <p class="organic-note">We use all natural and organic oils for all massage and healing therapies.</p>
+        </div>
+
+        <div class="matcher-controls reveal" role="group" aria-label="Filter massage therapies by wellness goal">
+          <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All Treatments</button>
+          <button type="button" class="filter-pill" data-filter="relax" aria-pressed="false">Melt Stress &amp; Unwind</button>
+          <button type="button" class="filter-pill" data-filter="pain" aria-pressed="false">Neck, Back &amp; Knots</button>
+          <button type="button" class="filter-pill" data-filter="recovery" aria-pressed="false">Muscle &amp; Gym Recovery</button>
+          <button type="button" class="filter-pill" data-filter="feet" aria-pressed="false">Tired Feet &amp; Energy</button>
+          <button type="button" class="filter-pill" data-filter="sleep" aria-pressed="false">Deep Sleep &amp; Calm</button>
+        </div>
+
+        <div id="matcher-banner" class="matcher-banner reveal" role="status" aria-live="polite">
+          <strong>Not sure which to pick?</strong> Tap how you want to feel above, or choose any duration below to preview live pricing.
         </div>
 
         <div class="therapies-grid">
           <!-- 1. Balinese Traditional Massage -->
-          <article class="therapy-card">
+          <article class="therapy-card-2027 reveal" data-tags="relax,feet">
+            <span class="recommended-tag">Recommended for You</span>
             <div class="therapy-card-top">
               <div class="therapy-icon" aria-hidden="true">
                 <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -243,14 +286,30 @@
             <p class="therapy-desc">
               Full body massage with acupressure for temporary pain relief, balancing stress, stimulating blood circulation through your whole body and boosting your energy levels. This is a relaxing, full body oil massage using lighter pressure.
             </p>
+            <div class="duration-selector-box">
+              <div class="duration-pills" role="group" aria-label="Select Balinese massage duration">
+                <button type="button" class="duration-btn" data-price="$75" data-label="45 min">45m</button>
+                <button type="button" class="duration-btn is-selected" data-price="$85" data-label="60 min">60m</button>
+                <button type="button" class="duration-btn" data-price="$125" data-label="90 min">90m</button>
+                <button type="button" class="duration-btn" data-price="$170" data-label="120 min">120m</button>
+              </div>
+              <div class="live-price-display">
+                <span class="live-price-amount">$85</span>
+                <span class="live-price-unit">/ 60 min</span>
+              </div>
+            </div>
             <div class="therapy-card-footer">
-              <span class="price-from">From <strong>$75</strong> (45 &ndash; 120 min)</span>
-              <a href="massage-therapies/" class="nav-link">Pricing &rarr;</a>
+              <a href="massage-therapies/" class="nav-link">Full details</a>
+              <a href="https://www.fresha.com/a/bali-sisters-massage-and-healing-therapy-bondi-171-bondi-road-zsapb6cp/booking?menu=true"
+                 class="btn btn-primary btn-sm"
+                 target="_blank"
+                 rel="noopener noreferrer">Book Now</a>
             </div>
           </article>
 
           <!-- 2. Deep Tissue Massage -->
-          <article class="therapy-card">
+          <article class="therapy-card-2027 reveal reveal-delay-1" data-tags="pain,recovery">
+            <span class="recommended-tag">Recommended for You</span>
             <div class="therapy-card-top">
               <div class="therapy-icon" aria-hidden="true">
                 <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -267,16 +326,33 @@
               </div>
             </div>
             <p class="therapy-desc">
-              Our signature full body massage, combining pressure point therapy with deep tissue massage to reduce muscle tension and improve blood circulation. It also provides stimulation of the lymphatic system, reduction of stress, relaxation, increased joint mobility, flexibility and improved skin tone. This is a firm, full body massage with oil.
+              Our signature full body massage, combining pressure point therapy with deep tissue massage to reduce muscle tension and improve blood circulation. Stimulates the lymphatic system, increases joint mobility and flexibility, and relieves stress.
             </p>
+            <div class="duration-selector-box">
+              <div class="duration-pills" role="group" aria-label="Select Deep Tissue duration">
+                <button type="button" class="duration-btn" data-price="$60" data-label="30 min">30m</button>
+                <button type="button" class="duration-btn" data-price="$80" data-label="45 min">45m</button>
+                <button type="button" class="duration-btn is-selected" data-price="$100" data-label="60 min">60m</button>
+                <button type="button" class="duration-btn" data-price="$140" data-label="90 min">90m</button>
+                <button type="button" class="duration-btn" data-price="$190" data-label="120 min">120m</button>
+              </div>
+              <div class="live-price-display">
+                <span class="live-price-amount">$100</span>
+                <span class="live-price-unit">/ 60 min</span>
+              </div>
+            </div>
             <div class="therapy-card-footer">
-              <span class="price-from">From <strong>$60</strong> (30 &ndash; 120 min)</span>
-              <a href="massage-therapies/" class="nav-link">Pricing &rarr;</a>
+              <a href="massage-therapies/" class="nav-link">Full details</a>
+              <a href="https://www.fresha.com/a/bali-sisters-massage-and-healing-therapy-bondi-171-bondi-road-zsapb6cp/booking?menu=true"
+                 class="btn btn-primary btn-sm"
+                 target="_blank"
+                 rel="noopener noreferrer">Book Now</a>
             </div>
           </article>
 
           <!-- 3. Remedial Massage -->
-          <article class="therapy-card">
+          <article class="therapy-card-2027 reveal" data-tags="pain,recovery">
+            <span class="recommended-tag">Recommended for You</span>
             <div class="therapy-card-top">
               <div class="therapy-icon" aria-hidden="true">
                 <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -293,16 +369,33 @@
               </div>
             </div>
             <p class="therapy-desc">
-              A holistic treatment for the whole body, as well as the area being treated. A remedial massage aims to find and treat the cause of the pain. Ideal for neck and shoulder pain, tight muscles, back pain and sports injuries. It will also boost your immunity, help you sleep better, reduce physical stress and improve your body posture. This is a firm, full body oil massage.
+              A holistic treatment aiming to find and treat the cause of pain. Ideal for neck and shoulder pain, tight muscles, back pain and sports injuries—helping boost immunity, improve sleep, reduce physical stress and restore body posture.
             </p>
+            <div class="duration-selector-box">
+              <div class="duration-pills" role="group" aria-label="Select Remedial Massage duration">
+                <button type="button" class="duration-btn" data-price="$55" data-label="30 min">30m</button>
+                <button type="button" class="duration-btn" data-price="$75" data-label="45 min">45m</button>
+                <button type="button" class="duration-btn is-selected" data-price="$95" data-label="60 min">60m</button>
+                <button type="button" class="duration-btn" data-price="$135" data-label="90 min">90m</button>
+                <button type="button" class="duration-btn" data-price="$185" data-label="120 min">120m</button>
+              </div>
+              <div class="live-price-display">
+                <span class="live-price-amount">$95</span>
+                <span class="live-price-unit">/ 60 min</span>
+              </div>
+            </div>
             <div class="therapy-card-footer">
-              <span class="price-from">From <strong>$55</strong> (30 &ndash; 120 min)</span>
-              <a href="massage-therapies/" class="nav-link">Pricing &rarr;</a>
+              <a href="massage-therapies/" class="nav-link">Full details</a>
+              <a href="https://www.fresha.com/a/bali-sisters-massage-and-healing-therapy-bondi-171-bondi-road-zsapb6cp/booking?menu=true"
+                 class="btn btn-primary btn-sm"
+                 target="_blank"
+                 rel="noopener noreferrer">Book Now</a>
             </div>
           </article>
 
           <!-- 4. Hot Stone Massage -->
-          <article class="therapy-card">
+          <article class="therapy-card-2027 reveal reveal-delay-1" data-tags="relax,sleep">
+            <span class="recommended-tag">Recommended for You</span>
             <div class="therapy-card-top">
               <div class="therapy-icon" aria-hidden="true">
                 <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -319,16 +412,30 @@
               </div>
             </div>
             <p class="therapy-desc">
-              Hot stone massage is a combination of hands and warm stones working together at the same time. It&rsquo;s a relaxing massage, good for calming your mind and body, relieving emotional stress, improving your sleep, temporary relief of arthritis, helping blood circulation and reducing muscle tension.
+              A deeply soothing combination of healing hands and warm stones working together at the same time—calming your mind and body, relieving emotional stress, improving sleep, easing arthritis stiffness and melting muscle tension.
             </p>
+            <div class="duration-selector-box">
+              <div class="duration-pills" role="group" aria-label="Select Hot Stone session">
+                <button type="button" class="duration-btn is-selected" data-price="Fresha" data-label="60 min ritual">60m</button>
+                <button type="button" class="duration-btn" data-price="Fresha" data-label="90 min ritual">90m</button>
+              </div>
+              <div class="live-price-display">
+                <span class="live-price-amount">Fresha</span>
+                <span class="live-price-unit">/ 60 min ritual</span>
+              </div>
+            </div>
             <div class="therapy-card-footer">
-              <span class="price-from">Warm stone therapy</span>
-              <a href="massage-therapies/" class="nav-link">Details &rarr;</a>
+              <a href="massage-therapies/" class="nav-link">Full details</a>
+              <a href="https://www.fresha.com/a/bali-sisters-massage-and-healing-therapy-bondi-171-bondi-road-zsapb6cp/booking?menu=true"
+                 class="btn btn-primary btn-sm"
+                 target="_blank"
+                 rel="noopener noreferrer">Book Now</a>
             </div>
           </article>
 
           <!-- 5. Reflexology -->
-          <article class="therapy-card">
+          <article class="therapy-card-2027 reveal" data-tags="feet,sleep">
+            <span class="recommended-tag">Recommended for You</span>
             <div class="therapy-card-top">
               <div class="therapy-icon" aria-hidden="true">
                 <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -344,16 +451,31 @@
               </div>
             </div>
             <p class="therapy-desc">
-              Reflexology is an ancient healing practice based on the principle that there are pressure points on the feet that correspond to the body&rsquo;s different organs and energy centres. The benefits of Reflexology include improving blood circulation, fighting depression, relaxation, promoting better sleep, relieving body pain and much more.
+              An ancient healing practice working pressure points on the feet that correspond to your body&rsquo;s organs and energy centres—improving blood circulation, promoting deeper sleep, relieving body pain and restoring full-body balance.
             </p>
+            <div class="duration-selector-box">
+              <div class="duration-pills" role="group" aria-label="Select Reflexology duration">
+                <button type="button" class="duration-btn" data-price="$60" data-label="30 min">30m</button>
+                <button type="button" class="duration-btn" data-price="$75" data-label="45 min">45m</button>
+                <button type="button" class="duration-btn is-selected" data-price="$95" data-label="60 min">60m</button>
+              </div>
+              <div class="live-price-display">
+                <span class="live-price-amount">$95</span>
+                <span class="live-price-unit">/ 60 min</span>
+              </div>
+            </div>
             <div class="therapy-card-footer">
-              <span class="price-from">From <strong>$60</strong> (30 &ndash; 60 min)</span>
-              <a href="massage-therapies/" class="nav-link">Pricing &rarr;</a>
+              <a href="massage-therapies/" class="nav-link">Full details</a>
+              <a href="https://www.fresha.com/a/bali-sisters-massage-and-healing-therapy-bondi-171-bondi-road-zsapb6cp/booking?menu=true"
+                 class="btn btn-primary btn-sm"
+                 target="_blank"
+                 rel="noopener noreferrer">Book Now</a>
             </div>
           </article>
 
           <!-- 6. Aromatherapy -->
-          <article class="therapy-card">
+          <article class="therapy-card-2027 reveal reveal-delay-1" data-tags="relax,sleep">
+            <span class="recommended-tag">Recommended for You</span>
             <div class="therapy-card-top">
               <div class="therapy-icon" aria-hidden="true">
                 <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -369,52 +491,147 @@
               </div>
             </div>
             <p class="therapy-desc">
-              Aromatherapy massage is a relaxing therapeutic treatment with the use of organic essential oils. This treatment is great for the temporary relief of a number of symptoms including anxiety, stress, insomnia, menstrual pain and a lot more. Bali Sisters therapists help you choose which essential oils you want to use.
+              A relaxing therapeutic ritual using pure organic essential oils chosen with your Bali Sisters therapist—wonderful for temporary relief of anxiety, stress, insomnia, menstrual tension and emotional fatigue.
             </p>
+            <div class="duration-selector-box">
+              <div class="duration-pills" role="group" aria-label="Select Aromatherapy duration">
+                <button type="button" class="duration-btn" data-price="$75" data-label="45 min">45m</button>
+                <button type="button" class="duration-btn is-selected" data-price="$95" data-label="60 min">60m</button>
+                <button type="button" class="duration-btn" data-price="$135" data-label="90 min">90m</button>
+              </div>
+              <div class="live-price-display">
+                <span class="live-price-amount">$95</span>
+                <span class="live-price-unit">/ 60 min</span>
+              </div>
+            </div>
             <div class="therapy-card-footer">
-              <span class="price-from">From <strong>$75</strong> (45 &ndash; 90 min)</span>
-              <a href="massage-therapies/" class="nav-link">Pricing &rarr;</a>
+              <a href="massage-therapies/" class="nav-link">Full details</a>
+              <a href="https://www.fresha.com/a/bali-sisters-massage-and-healing-therapy-bondi-171-bondi-road-zsapb6cp/booking?menu=true"
+                 class="btn btn-primary btn-sm"
+                 target="_blank"
+                 rel="noopener noreferrer">Book Now</a>
             </div>
           </article>
         </div>
 
-        <div class="section-cta-center">
-          <a href="massage-therapies/" class="btn btn-outline">View Full Menu &amp; Pricing</a>
-          <a href="https://www.fresha.com/a/bali-sisters-massage-and-healing-therapy-bondi-171-bondi-road-zsapb6cp/booking?menu=true"
-             class="btn btn-primary"
-             target="_blank"
-             rel="noopener noreferrer">Book Now</a>
+        <div class="section-cta-center reveal">
+          <a href="massage-therapies/" class="btn btn-outline">View Complete Menu &amp; Packages</a>
+          <a href="gift-vouchers/" class="btn btn-outline">Explore Gift Vouchers</a>
         </div>
       </div>
     </section>
 
-    <!-- Google Reviews Highlight Section -->
+    <!-- Editorial About + Interactive Sanctuary Photo Lightbox Gallery -->
     <section class="section">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Client Love</span>
-          <h2 class="section-title">Trusted by Bondi Locals</h2>
-          <p class="section-subtitle">Discover why guests return week after week to our peaceful Bondi Road massage sanctuary.</p>
+        <div class="split-grid">
+          <div class="gallery-mosaic reveal" aria-label="Bali Sisters sanctuary photo gallery">
+            <button type="button"
+                    class="gallery-item gallery-item-wide"
+                    data-full="images/hero-massage.jpg"
+                    data-caption="Traditional Balinese hot stone &amp; organic oil massage ritual">
+              <img src="images/hero-massage.jpg"
+                   alt="Balinese hot stone massage treatment"
+                   width="1600"
+                   height="899"
+                   loading="lazy"
+                   decoding="async">
+              <span class="gallery-zoom-badge">Tap to Enlarge</span>
+            </button>
+
+            <button type="button"
+                    class="gallery-item"
+                    data-full="images/bali-temple.jpg"
+                    data-caption="Our Balinese heritage — Ulun Danu Beratan water temple, Bali">
+              <img src="images/bali-temple.jpg"
+                   alt="Ulun Danu Beratan water temple in Bali"
+                   width="1024"
+                   height="683"
+                   loading="lazy"
+                   decoding="async">
+              <span class="gallery-zoom-badge">View</span>
+            </button>
+
+            <button type="button"
+                    class="gallery-item"
+                    data-full="images/bali-rice-paddies.jpg"
+                    data-caption="Raised in the holistic family healing traditions of Bali, Indonesia">
+              <img src="images/bali-rice-paddies.jpg"
+                   alt="Lush green rice terraces in Bali"
+                   width="1024"
+                   height="683"
+                   loading="lazy"
+                   decoding="async">
+              <span class="gallery-zoom-badge">View</span>
+            </button>
+          </div>
+
+          <div class="split-content reveal reveal-delay-1">
+            <span class="section-eyebrow">Our Balinese Heritage</span>
+            <h2>Three Generations of Healing Touch</h2>
+            <p>
+              Welcome to Bali Sisters, a proud family business serving Bondi and Sydney locals since 2018. Raised in the ancient Hindu traditions of family healing therapy in Bali, Indonesia, we carry forward the natural energy-healing gift passed down from our grandfather.
+            </p>
+            <p>
+              In our peaceful Bondi Road studio—moments from the beach, shops, and cafes—we combine intuitive prana energy work with traditional acupressure and organic essential oils to release blockages, ease physical pain, and restore emotional harmony.
+            </p>
+            <div class="split-actions">
+              <a href="https://www.fresha.com/a/bali-sisters-massage-and-healing-therapy-bondi-171-bondi-road-zsapb6cp/booking?menu=true"
+                 class="btn btn-primary"
+                 target="_blank"
+                 rel="noopener noreferrer">Book Your Visit</a>
+              <a href="our-story/" class="btn btn-outline">Read Our Full Story</a>
+            </div>
+          </div>
         </div>
 
-        <div class="reviews-summary-card">
-          <div class="google-rating-row">
-            <span class="rating-number">4.8</span>
-            <span class="rating-stars" aria-label="4.8 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <div class="pillars-grid">
+          <div class="pillar-card reveal">
+            <h3><span class="pillar-dot" aria-hidden="true"></span> Prana &amp; Acupressure</h3>
+            <p>Scanning for subtle tension and energy imbalances to clear blockages and recharge depleted energy.</p>
           </div>
-          <div class="google-badge">
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/>
-              <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.4 7.4 24 12 24z"/>
-              <path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3V6.6H1.3C.5 8.2 0 10.1 0 12s.5 3.8 1.3 5.4l4-3.1z"/>
-              <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.4 0 3.3 2.6 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/>
-            </svg>
-            <span>Rated <strong>4.8 Stars on Google</strong> &bull; Excellent</span>
+          <div class="pillar-card reveal reveal-delay-1">
+            <h3><span class="pillar-dot" aria-hidden="true"></span> 100% Natural &amp; Organic Oils</h3>
+            <p>Pure botanical and essential oils chosen specifically for your skin, mood, and therapeutic goals.</p>
+          </div>
+          <div class="pillar-card reveal reveal-delay-2">
+            <h3><span class="pillar-dot" aria-hidden="true"></span> Tailored Every Session</h3>
+            <p>From gentle Balinese relaxation to firm remedial recovery—every treatment adapts to your body.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Swipeable Google Reviews Carousel -->
+    <section class="section section-warm">
+      <div class="container">
+        <div class="reviews-header-bar reveal">
+          <div>
+            <span class="section-eyebrow">Verified Client Love</span>
+            <h2 class="section-title" style="margin-bottom: 0.35rem;">Loved by Bondi Locals</h2>
+            <p class="section-subtitle" style="margin-bottom: 0;">Swipe or use the arrows to read real reviews from our guests.</p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem;">
+            <div class="reviews-badge-inline">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/>
+                <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.4 7.4 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3V6.6H1.3C.5 8.2 0 10.1 0 12s.5 3.8 1.3 5.4l4-3.1z"/>
+                <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.4 0 3.3 2.6 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/>
+              </svg>
+              <span><strong>4.8</strong> <span style="color: var(--gold-star);">&#9733;&#9733;&#9733;&#9733;&#9733;</span> on Google</span>
+            </div>
+
+            <div class="carousel-nav-group">
+              <button type="button" id="reviews-prev" class="carousel-btn" aria-label="Previous review">&larr;</button>
+              <button type="button" id="reviews-next" class="carousel-btn" aria-label="Next review">&rarr;</button>
+            </div>
           </div>
         </div>
 
-        <div class="reviews-grid">
-          <article class="review-card">
+        <div id="reviews-track" class="reviews-track reveal" tabindex="0" aria-label="Google customer reviews carousel">
+          <article class="review-slide">
             <div>
               <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
               <p class="review-quote">
@@ -427,7 +644,7 @@
             </div>
           </article>
 
-          <article class="review-card">
+          <article class="review-slide">
             <div>
               <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
               <p class="review-quote">
@@ -440,7 +657,7 @@
             </div>
           </article>
 
-          <article class="review-card">
+          <article class="review-slide">
             <div>
               <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
               <p class="review-quote">
@@ -452,7 +669,48 @@
               <span class="review-source">Google Review</span>
             </div>
           </article>
+
+          <article class="review-slide">
+            <div>
+              <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-quote">
+                &ldquo;SO RELAXING. The place is so nice and the staff is so friendly. I love going there once a week and having the Balinese Massage &#10084;&#65039;&rdquo;
+              </p>
+            </div>
+            <div class="review-author">
+              <strong>Maria Belen Schilling</strong>
+              <span class="review-source">Google Review</span>
+            </div>
+          </article>
+
+          <article class="review-slide">
+            <div>
+              <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-quote">
+                &ldquo;Absolutely wonderful massage! A must do while in Bondi. The staff were very kind and nice. 5/5!!&rdquo;
+              </p>
+            </div>
+            <div class="review-author">
+              <strong>Ksenia Wilkinson</strong>
+              <span class="review-source">Google Review</span>
+            </div>
+          </article>
+
+          <article class="review-slide">
+            <div>
+              <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="review-quote">
+                &ldquo;Loving this place, especially massage from Indi. She&rsquo;s my favourite. Gonna come every fortnight for the service!&rdquo;
+              </p>
+            </div>
+            <div class="review-author">
+              <strong>Tasha</strong>
+              <span class="review-source">Google Review</span>
+            </div>
+          </article>
         </div>
+
+        <div id="reviews-dots" class="carousel-dots" aria-label="Review carousel pagination"></div>
       </div>
     </section>
 
@@ -466,9 +724,9 @@
            loading="lazy"
            decoding="async">
       <div class="cta-banner-overlay" aria-hidden="true"></div>
-      <div class="container cta-banner-inner">
-        <h2>Book an Appointment Online</h2>
-        <p>Book your appointment online, or call us on <a href="tel:0423760730">0423 760 730</a></p>
+      <div class="container cta-banner-inner reveal">
+        <h2>Ready to Unwind in Bondi?</h2>
+        <p>Book your appointment online in seconds, or call us on <a href="tel:0423760730">0423 760 730</a></p>
         <a href="https://www.fresha.com/a/bali-sisters-massage-and-healing-therapy-bondi-171-bondi-road-zsapb6cp/booking?menu=true"
            class="btn btn-primary btn-lg"
            target="_blank"
@@ -476,6 +734,29 @@
       </div>
     </section>
   </main>
+
+  <!-- Fullscreen Photo Lightbox Modal -->
+  <div id="gallery-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Photo gallery viewer">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close photo">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" class="lightbox-img" src="images/hero-massage.jpg" alt="">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+      <div class="lightbox-controls">
+        <button type="button" id="lightbox-prev" class="lightbox-nav" aria-label="Previous photo">&larr;</button>
+        <span id="lightbox-counter" class="lightbox-counter">1 / 3</span>
+        <button type="button" id="lightbox-next" class="lightbox-nav" aria-label="Next photo">&rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Mobile Quick-Book Bar -->
+  <div id="mobile-sticky-bar" class="mobile-sticky-bar" aria-label="Quick booking actions">
+    <a href="tel:0423760730" class="mobile-sticky-call">Call Studio</a>
+    <a href="https://www.fresha.com/a/bali-sisters-massage-and-healing-therapy-bondi-171-bondi-road-zsapb6cp/booking?menu=true"
+       class="btn btn-primary mobile-sticky-book"
+       target="_blank"
+       rel="noopener noreferrer">Book Now</a>
+  </div>
 
   <!-- Site Footer -->
   <footer class="site-footer">
@@ -535,5 +816,6 @@
   </footer>
 
   <script src="js/main.js" defer></script>
+  <script src="js/home-2027.js" defer></script>
 </body>
 </html>
