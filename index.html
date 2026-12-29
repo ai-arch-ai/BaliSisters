@@ -65,12 +65,27 @@
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": "4.8",
-      "reviewCount": "77"
+      "reviewCount": "203"
     }
   }
   </script>
 </head>
 <body>
+  <!-- Reusable Botanical Laurel Wreath Branch Symbol -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <symbol id="laurel-branch" viewBox="0 0 28 64">
+      <path d="M23 58C12 49 8 36 10 18C11 11 15 6 20 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M18 53C13 53 9 50 8 46C12 46 16 48 18 53Z" fill="currentColor" opacity="0.85"/>
+      <path d="M13 43C8 42 5 38 5 33C9 34 12 38 13 43Z" fill="currentColor"/>
+      <path d="M11 32C6 30 4 25 5 20C9 22 11 27 11 32Z" fill="currentColor" opacity="0.9"/>
+      <path d="M12 21C8 18 7 13 9 8C12 11 13 16 12 21Z" fill="currentColor"/>
+      <path d="M16 11C14 8 14 4 18 2C19 5 18 9 16 11Z" fill="currentColor" opacity="0.9"/>
+      <path d="M15 41C18 38 22 37 25 39C22 42 18 42 15 41Z" fill="currentColor" opacity="0.65"/>
+      <path d="M13 29C16 26 20 26 23 28C20 31 16 31 13 29Z" fill="currentColor" opacity="0.65"/>
+      <path d="M14 18C17 16 21 16 23 18C20 20 17 20 14 18Z" fill="currentColor" opacity="0.65"/>
+    </symbol>
+  </svg>
+
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -196,57 +211,185 @@
                class="btn btn-primary btn-lg"
                target="_blank"
                rel="noopener noreferrer">Book Now</a>
-            <a href="#treatment-matcher" class="btn btn-outline-light btn-lg">Find Your Massage &darr;</a>
+            <a href="#outcome-bento" class="btn btn-outline-light btn-lg">Choose Your Reset &darr;</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Floating Glassmorphic Trust & Stats Dock -->
+    <!-- 1. Botanical Laurel Wreath Trust Seals -->
     <div class="container trust-dock-wrap">
-      <div class="trust-dock reveal">
-        <div class="trust-stat">
-          <div class="trust-stat-icon" aria-hidden="true">&#9733;</div>
-          <div>
-            <div class="trust-stat-value">4.8 Stars</div>
-            <div class="trust-stat-label">Google Reviews Rating</div>
+      <div class="trust-dock reveal" aria-label="Bali Sisters ratings and highlights">
+        <div class="laurel-seal">
+          <svg class="laurel-branch" aria-hidden="true"><use href="#laurel-branch"/></svg>
+          <div class="laurel-center">
+            <span class="laurel-eyebrow">Google Rating</span>
+            <span class="laurel-value">4.8 <span class="laurel-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></span>
+            <span class="laurel-caption">203 Verified Reviews</span>
           </div>
+          <svg class="laurel-branch laurel-branch-right" aria-hidden="true"><use href="#laurel-branch"/></svg>
         </div>
-        <div class="trust-stat">
-          <div class="trust-stat-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+
+        <div class="laurel-seal">
+          <svg class="laurel-branch" aria-hidden="true"><use href="#laurel-branch"/></svg>
+          <div class="laurel-center">
+            <span class="laurel-eyebrow">Fresha Rating</span>
+            <span class="laurel-value">4.9 <span class="laurel-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></span>
+            <span class="laurel-caption">Top-Rated Bondi Spa</span>
           </div>
-          <div>
-            <div class="trust-stat-value">Since 2018</div>
-            <div class="trust-stat-label">Balinese Family Healers</div>
-          </div>
+          <svg class="laurel-branch laurel-branch-right" aria-hidden="true"><use href="#laurel-branch"/></svg>
         </div>
-        <div class="trust-stat">
-          <div class="trust-stat-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.4 0L12 2.7z"/></svg>
+
+        <div class="laurel-seal">
+          <svg class="laurel-branch" aria-hidden="true"><use href="#laurel-branch"/></svg>
+          <div class="laurel-center">
+            <span class="laurel-eyebrow">Family Healers</span>
+            <span class="laurel-value">Est. 2018</span>
+            <span class="laurel-caption">Authentic Balinese</span>
           </div>
-          <div>
-            <div class="trust-stat-value">100% Organic</div>
-            <div class="trust-stat-label">All-Natural Essential Oils</div>
-          </div>
+          <svg class="laurel-branch laurel-branch-right" aria-hidden="true"><use href="#laurel-branch"/></svg>
         </div>
-        <div class="trust-stat">
-          <div class="trust-stat-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+
+        <div class="laurel-seal">
+          <svg class="laurel-branch" aria-hidden="true"><use href="#laurel-branch"/></svg>
+          <div class="laurel-center">
+            <span class="laurel-eyebrow">Botanical Care</span>
+            <span class="laurel-value">100% Pure</span>
+            <span class="laurel-caption">Natural Organic Oils</span>
           </div>
-          <div>
-            <div class="trust-stat-value">171 Bondi Rd</div>
-            <div class="trust-stat-label">Moments from Bondi Beach</div>
-          </div>
+          <svg class="laurel-branch laurel-branch-right" aria-hidden="true"><use href="#laurel-branch"/></svg>
         </div>
       </div>
     </div>
+
+    <!-- 2. "Outcome-Tagged" Bento Photo Grid -->
+    <section id="outcome-bento" class="bento-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Designed for Your Body</span>
+          <h2 class="section-title">Choose Your Reset</h2>
+          <p class="section-subtitle">Tap the outcome your body needs today to explore your ideal Balinese ritual.</p>
+        </div>
+
+        <div class="bento-grid">
+          <a href="#card-balinese" class="bento-card bento-card-feature reveal" data-target-card="card-balinese">
+            <img src="images/aromatherapy-banner.jpg"
+                 alt="Warm organic botanical oil pouring onto back during Balinese massage"
+                 class="bento-card-bg"
+                 width="1024"
+                 height="488"
+                 loading="lazy"
+                 decoding="async">
+            <div class="bento-card-scrim" aria-hidden="true"></div>
+            <div class="bento-top-row">
+              <span class="bento-outcome-tag"><span class="bento-outcome-dot" aria-hidden="true"></span> Nervous System Reset</span>
+              <span class="bento-price-pill">From $75</span>
+            </div>
+            <div class="bento-bottom">
+              <h3 class="bento-headline">Melt daily stress away</h3>
+              <div class="bento-meta-row">
+                <span>Balinese Traditional Massage &bull; Flowing Acupressure</span>
+                <span class="bento-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#card-deeptissue" class="bento-card bento-card-secondary reveal reveal-delay-1" data-target-card="card-deeptissue">
+            <img src="images/page-banner.jpg"
+                 alt="Deep tissue back and shoulder pressure-point release on Balinese bamboo mat"
+                 class="bento-card-bg"
+                 width="1024"
+                 height="488"
+                 loading="lazy"
+                 decoding="async">
+            <div class="bento-card-scrim" aria-hidden="true"></div>
+            <div class="bento-top-row">
+              <span class="bento-outcome-tag"><span class="bento-outcome-dot" aria-hidden="true"></span> Post-Surf &amp; Gym Recovery</span>
+              <span class="bento-price-pill">From $60</span>
+            </div>
+            <div class="bento-bottom">
+              <h3 class="bento-headline">Release deep muscle tension</h3>
+              <div class="bento-meta-row">
+                <span>Signature Deep Tissue &bull; Firm Release</span>
+                <span class="bento-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#card-remedial" class="bento-card bento-card-third reveal" data-target-card="card-remedial">
+            <img src="images/hero-massage.jpg"
+                 alt="Holistic remedial shoulder and back treatment"
+                 class="bento-card-bg"
+                 width="1600"
+                 height="899"
+                 loading="lazy"
+                 decoding="async">
+            <div class="bento-card-scrim" aria-hidden="true"></div>
+            <div class="bento-top-row">
+              <span class="bento-outcome-tag"><span class="bento-outcome-dot" aria-hidden="true"></span> Neck &amp; Back Relief</span>
+              <span class="bento-price-pill">From $55</span>
+            </div>
+            <div class="bento-bottom">
+              <h3 class="bento-headline">Fix knots &amp; posture pain</h3>
+              <div class="bento-meta-row">
+                <span>Holistic Remedial Massage</span>
+                <span class="bento-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#card-reflexology" class="bento-card bento-card-third reveal reveal-delay-1" data-target-card="card-reflexology">
+            <img src="images/bento-reflexology.jpg"
+                 alt="Warm wooden foot bath with floating frangipani blossoms and organic essential oil"
+                 class="bento-card-bg"
+                 width="960"
+                 height="540"
+                 loading="lazy"
+                 decoding="async">
+            <div class="bento-card-scrim" aria-hidden="true"></div>
+            <div class="bento-top-row">
+              <span class="bento-outcome-tag"><span class="bento-outcome-dot" aria-hidden="true"></span> Tired Feet &amp; Energy</span>
+              <span class="bento-price-pill">From $60</span>
+            </div>
+            <div class="bento-bottom">
+              <h3 class="bento-headline">Reawaken whole-body energy</h3>
+              <div class="bento-meta-row">
+                <span>Ancient Foot Reflexology</span>
+                <span class="bento-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#card-hotstone" class="bento-card bento-card-third reveal reveal-delay-2" data-target-card="card-hotstone">
+            <img src="images/cta-banner.jpg"
+                 alt="Stacked warm black basalt stones and white orchid blossoms"
+                 class="bento-card-bg"
+                 width="2050"
+                 height="526"
+                 loading="lazy"
+                 decoding="async">
+            <div class="bento-card-scrim" aria-hidden="true"></div>
+            <div class="bento-top-row">
+              <span class="bento-outcome-tag"><span class="bento-outcome-dot" aria-hidden="true"></span> Deep Sleep Ritual</span>
+              <span class="bento-price-pill">From $75</span>
+            </div>
+            <div class="bento-bottom">
+              <h3 class="bento-headline">Drift into restorative calm</h3>
+              <div class="bento-meta-row">
+                <span>Hot Stone &amp; Organic Aromatherapy</span>
+                <span class="bento-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
 
     <!-- Interactive "Find Your Ideal Massage" Wellness Matcher -->
     <section id="treatment-matcher" class="section section-warm">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Interactive Treatment Finder</span>
+          <span class="section-eyebrow">Interactive Menu &amp; Pricing</span>
           <h2 class="section-title">How Would You Like to Feel Today?</h2>
           <p class="organic-note">We use all natural and organic oils for all massage and healing therapies.</p>
         </div>
@@ -266,7 +409,7 @@
 
         <div class="therapies-grid">
           <!-- 1. Balinese Traditional Massage -->
-          <article class="therapy-card-2027 reveal" data-tags="relax,feet">
+          <article id="card-balinese" class="therapy-card-2027 reveal" data-tags="relax,feet">
             <span class="recommended-tag">Recommended for You</span>
             <div class="therapy-card-top">
               <div class="therapy-icon" aria-hidden="true">
@@ -298,6 +441,11 @@
                 <span class="live-price-unit">/ 60 min</span>
               </div>
             </div>
+            <div class="card-micro-quote">
+              <span class="micro-quote-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="micro-quote-text">&ldquo;So relaxing &mdash; I go every week&rdquo;</span>
+              <span class="micro-quote-author">Maria S.</span>
+            </div>
             <div class="therapy-card-footer">
               <a href="massage-therapies/" class="nav-link">Full details</a>
               <a href="https://www.fresha.com/a/bali-sisters-massage-and-healing-therapy-bondi-171-bondi-road-zsapb6cp/booking?menu=true"
@@ -308,7 +456,7 @@
           </article>
 
           <!-- 2. Deep Tissue Massage -->
-          <article class="therapy-card-2027 reveal reveal-delay-1" data-tags="pain,recovery">
+          <article id="card-deeptissue" class="therapy-card-2027 reveal reveal-delay-1" data-tags="pain,recovery">
             <span class="recommended-tag">Recommended for You</span>
             <div class="therapy-card-top">
               <div class="therapy-icon" aria-hidden="true">
@@ -341,6 +489,11 @@
                 <span class="live-price-unit">/ 60 min</span>
               </div>
             </div>
+            <div class="card-micro-quote">
+              <span class="micro-quote-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="micro-quote-text">&ldquo;Always the right pressure &amp; technique&rdquo;</span>
+              <span class="micro-quote-author">Cindy H.</span>
+            </div>
             <div class="therapy-card-footer">
               <a href="massage-therapies/" class="nav-link">Full details</a>
               <a href="https://www.fresha.com/a/bali-sisters-massage-and-healing-therapy-bondi-171-bondi-road-zsapb6cp/booking?menu=true"
@@ -351,7 +504,7 @@
           </article>
 
           <!-- 3. Remedial Massage -->
-          <article class="therapy-card-2027 reveal" data-tags="pain,recovery">
+          <article id="card-remedial" class="therapy-card-2027 reveal" data-tags="pain,recovery">
             <span class="recommended-tag">Recommended for You</span>
             <div class="therapy-card-top">
               <div class="therapy-icon" aria-hidden="true">
@@ -384,6 +537,11 @@
                 <span class="live-price-unit">/ 60 min</span>
               </div>
             </div>
+            <div class="card-micro-quote">
+              <span class="micro-quote-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="micro-quote-text">&ldquo;Found tight spots I didn&rsquo;t know existed&rdquo;</span>
+              <span class="micro-quote-author">Scarlett B.</span>
+            </div>
             <div class="therapy-card-footer">
               <a href="massage-therapies/" class="nav-link">Full details</a>
               <a href="https://www.fresha.com/a/bali-sisters-massage-and-healing-therapy-bondi-171-bondi-road-zsapb6cp/booking?menu=true"
@@ -394,7 +552,7 @@
           </article>
 
           <!-- 4. Hot Stone Massage -->
-          <article class="therapy-card-2027 reveal reveal-delay-1" data-tags="relax,sleep">
+          <article id="card-hotstone" class="therapy-card-2027 reveal reveal-delay-1" data-tags="relax,sleep">
             <span class="recommended-tag">Recommended for You</span>
             <div class="therapy-card-top">
               <div class="therapy-icon" aria-hidden="true">
@@ -424,6 +582,11 @@
                 <span class="live-price-unit">/ 60 min ritual</span>
               </div>
             </div>
+            <div class="card-micro-quote">
+              <span class="micro-quote-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="micro-quote-text">&ldquo;Warm, inviting &amp; deeply calming&rdquo;</span>
+              <span class="micro-quote-author">Tom M.</span>
+            </div>
             <div class="therapy-card-footer">
               <a href="massage-therapies/" class="nav-link">Full details</a>
               <a href="https://www.fresha.com/a/bali-sisters-massage-and-healing-therapy-bondi-171-bondi-road-zsapb6cp/booking?menu=true"
@@ -434,7 +597,7 @@
           </article>
 
           <!-- 5. Reflexology -->
-          <article class="therapy-card-2027 reveal" data-tags="feet,sleep">
+          <article id="card-reflexology" class="therapy-card-2027 reveal" data-tags="feet,sleep">
             <span class="recommended-tag">Recommended for You</span>
             <div class="therapy-card-top">
               <div class="therapy-icon" aria-hidden="true">
@@ -464,6 +627,11 @@
                 <span class="live-price-unit">/ 60 min</span>
               </div>
             </div>
+            <div class="card-micro-quote">
+              <span class="micro-quote-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="micro-quote-text">&ldquo;Best reflexology I&rsquo;ve had in Sydney&rdquo;</span>
+              <span class="micro-quote-author">Mel W.</span>
+            </div>
             <div class="therapy-card-footer">
               <a href="massage-therapies/" class="nav-link">Full details</a>
               <a href="https://www.fresha.com/a/bali-sisters-massage-and-healing-therapy-bondi-171-bondi-road-zsapb6cp/booking?menu=true"
@@ -474,7 +642,7 @@
           </article>
 
           <!-- 6. Aromatherapy -->
-          <article class="therapy-card-2027 reveal reveal-delay-1" data-tags="relax,sleep">
+          <article id="card-aromatherapy" class="therapy-card-2027 reveal reveal-delay-1" data-tags="relax,sleep">
             <span class="recommended-tag">Recommended for You</span>
             <div class="therapy-card-top">
               <div class="therapy-icon" aria-hidden="true">
@@ -503,6 +671,11 @@
                 <span class="live-price-amount">$95</span>
                 <span class="live-price-unit">/ 60 min</span>
               </div>
+            </div>
+            <div class="card-micro-quote">
+              <span class="micro-quote-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="micro-quote-text">&ldquo;Smells amazing the moment you walk in&rdquo;</span>
+              <span class="micro-quote-author">Scarlett B.</span>
             </div>
             <div class="therapy-card-footer">
               <a href="massage-therapies/" class="nav-link">Full details</a>

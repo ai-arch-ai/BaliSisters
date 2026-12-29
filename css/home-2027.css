@@ -134,61 +134,233 @@
   max-width: 580px;
 }
 
-/* Floating Trust & Stats Dock */
+/* Floating Botanical Laurel Wreath Trust Dock (recent.design Joi / Open style) */
 .trust-dock-wrap {
   position: relative;
   z-index: 10;
-  margin-top: -3rem;
+  margin-top: -3.25rem;
   margin-bottom: 1rem;
 }
 
 .trust-dock {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(14px);
   border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 18px 46px rgba(32, 35, 29, 0.10);
-  padding: 1.35rem 1.5rem;
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(32, 35, 29, 0.11);
+  padding: 1.35rem 1rem;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.15rem;
+  gap: 1.15rem 0.75rem;
 }
 
-.trust-stat {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-}
-
-.trust-stat-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background-color: var(--green-soft);
-  color: var(--green-dark);
+.laurel-seal {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 0.4rem;
+  text-align: center;
+  padding: 0.25rem 0.2rem;
+}
+
+.laurel-branch {
+  width: 24px;
+  height: 54px;
+  color: var(--green);
+  opacity: 0.88;
   flex-shrink: 0;
-  font-size: 1.15rem;
 }
 
-.trust-stat-icon svg {
-  width: 22px;
-  height: 22px;
+.laurel-branch-right {
+  transform: scaleX(-1);
 }
 
-.trust-stat-value {
+.laurel-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.laurel-eyebrow {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  line-height: 1.1;
+}
+
+.laurel-value {
   font-family: var(--font-serif);
-  font-size: 1.18rem;
+  font-size: 1.28rem;
   font-weight: 700;
   color: var(--text-main);
+  line-height: 1.15;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+}
+
+.laurel-stars {
+  color: var(--gold-star);
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.laurel-caption {
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--text-muted);
   line-height: 1.2;
 }
 
-.trust-stat-label {
-  font-size: 0.84rem;
-  color: var(--text-muted);
+/* ==========================================================================
+   Outcome-Tagged Bento Photo Grid (recent.design Open / Cosmos style)
+   ========================================================================== */
+.bento-section {
+  padding: 3.5rem 0 4.25rem;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.bento-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 220px;
+  padding: 1.25rem 1.35rem;
+  border-radius: 20px;
+  overflow: hidden;
+  color: #ffffff;
+  background-color: #252822;
+  box-shadow: 0 10px 28px rgba(32, 35, 29, 0.10);
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(32, 35, 29, 0.18);
+  color: #ffffff;
+}
+
+.bento-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-card:hover .bento-card-bg {
+  transform: scale(1.06);
+}
+
+.bento-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 23, 18, 0.28) 0%,
+    rgba(20, 23, 18, 0.42) 42%,
+    rgba(18, 21, 16, 0.88) 100%
+  );
+}
+
+.bento-top-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.bento-outcome-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.78rem;
+  border-radius: var(--radius-pill);
+}
+
+.bento-outcome-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #9be880;
+}
+
+.bento-price-pill {
+  background: rgba(24, 27, 22, 0.62);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e8f7e3;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.26rem 0.68rem;
+  border-radius: var(--radius-pill);
+}
+
+.bento-bottom {
+  position: relative;
+  z-index: 2;
+  margin-top: 2.5rem;
+}
+
+.bento-headline {
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 600;
+  line-height: 1.22;
+  margin: 0 0 0.35rem;
+}
+
+.bento-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.bento-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  transition: background-color 0.22s ease, transform 0.22s ease;
+}
+
+.bento-card:hover .bento-arrow {
+  background-color: var(--green);
+  transform: translateX(2px);
 }
 
 /* ==========================================================================
@@ -362,6 +534,51 @@
 .live-price-unit {
   font-size: 0.8rem;
   color: var(--text-muted);
+}
+
+/* 5-Star Verified Micro-Quote Pill Inside Every Treatment Card */
+.card-micro-quote {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #f5f9f2;
+  border: 1px solid #dcecd5;
+  border-radius: 10px;
+  padding: 0.52rem 0.8rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--text-main);
+}
+
+.micro-quote-stars {
+  color: var(--gold-star);
+  font-size: 0.82rem;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.micro-quote-text {
+  font-style: italic;
+  color: var(--text-main);
+  flex: 1;
+}
+
+.micro-quote-author {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+@keyframes cardPulseHighlight {
+  0%   { box-shadow: 0 0 0 0 rgba(98, 177, 70, 0.55); }
+  60%  { box-shadow: 0 0 0 10px rgba(98, 177, 70, 0); }
+  100% { box-shadow: 0 12px 30px rgba(98, 177, 70, 0.14); }
+}
+
+.therapy-card-2027.is-spotlighted {
+  border-color: var(--green);
+  animation: cardPulseHighlight 1.1s ease-out;
 }
 
 /* ==========================================================================
@@ -699,6 +916,20 @@
 
 /* Responsive Upgrades */
 @media (min-width: 640px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.15rem;
+  }
+
+  .bento-card-feature {
+    grid-column: span 2;
+    min-height: 270px;
+  }
+
+  .bento-card-feature .bento-headline {
+    font-size: 1.65rem;
+  }
+
   .reviews-track {
     grid-auto-columns: calc(50% - 0.65rem);
   }
@@ -707,7 +938,12 @@
 @media (min-width: 768px) {
   .trust-dock {
     grid-template-columns: repeat(4, 1fr);
-    padding: 1.5rem 2rem;
+    padding: 1.45rem 1.5rem;
+  }
+
+  .laurel-seal + .laurel-seal {
+    border-left: 1px solid var(--border-light);
+    padding-left: 0.75rem;
   }
 
   .pillars-grid {
@@ -722,6 +958,32 @@
 @media (min-width: 992px) {
   .hero-2027 {
     min-height: 670px;
+  }
+
+  .bento-grid {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.25rem;
+  }
+
+  .bento-card-feature {
+    grid-column: span 7;
+    min-height: 320px;
+    padding: 1.6rem 1.75rem;
+  }
+
+  .bento-card-feature .bento-headline {
+    font-size: 1.85rem;
+  }
+
+  .bento-card-secondary {
+    grid-column: span 5;
+    min-height: 320px;
+    padding: 1.6rem 1.65rem;
+  }
+
+  .bento-card-third {
+    grid-column: span 4;
+    min-height: 255px;
   }
 
   .reviews-track {

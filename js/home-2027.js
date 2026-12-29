@@ -262,4 +262,28 @@
     }
   }
 
+  /* 8. Outcome Bento Cards -> Smooth Scroll & Spotlight Matching Treatment Card */
+  var bentoCards = document.querySelectorAll('.bento-card[data-target-card]');
+  bentoCards.forEach(function (bCard) {
+    bCard.addEventListener('click', function (e) {
+      var targetId = bCard.getAttribute('data-target-card');
+      var targetEl = targetId ? document.getElementById(targetId) : null;
+      if (!targetEl) return;
+      e.preventDefault();
+
+      // Ensure "All Treatments" filter is active so target card is visible
+      var allFilterBtn = document.querySelector('.filter-pill[data-filter="all"]');
+      if (allFilterBtn && !allFilterBtn.classList.contains('is-active')) {
+        allFilterBtn.click();
+      }
+
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      therapyCards.forEach(function (c) {
+        c.classList.remove('is-spotlighted');
+      });
+      setTimeout(function () {
+        targetEl.classList.add('is-spotlighted');
+      }, 320);
+    });
+  });
 })();
