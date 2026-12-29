@@ -84,10 +84,10 @@
   var filterRecommendations = {
     all: '<strong>Not sure which to pick?</strong> Tap how you want to feel above, or choose any duration below to preview live pricing.',
     relax: '<strong>Therapist Tip for Melting Stress:</strong> Our <em>Balinese Traditional Massage</em>, warm <em>Hot Stone</em>, and custom-blended <em>Aromatherapy</em> soothe your nervous system with gentle-to-medium flowing strokes.',
-    pain: '<strong>Therapist Tip for Neck, Back &amp; Knots:</strong> Choose <em>Remedial Massage</em> to target the root cause of pain and posture tension, or <em>Deep Tissue</em> for firm pressure-point release.',
+    pain: '<strong>Therapist Tip for Neck, Back &amp; Knots:</strong> Choose <em>Remedial Massage</em> for targeted relief of stubborn muscular and posture tension, or <em>Deep Tissue</em> for firm pressure-point release.',
     recovery: '<strong>Therapist Tip for Muscle &amp; Gym Recovery:</strong> Our signature <em>Deep Tissue</em> and <em>Remedial Massage</em> flush lymphatic tension, improve joint mobility, and restore tight muscles.',
     feet: '<strong>Therapist Tip for Tired Feet &amp; Energy Flow:</strong> Ancient <em>Reflexology</em> stimulates foot pressure points connected to your organs and energy centres—a Bondi local favourite!',
-    sleep: '<strong>Therapist Tip for Deep Sleep &amp; Calm Mind:</strong> Organic <em>Aromatherapy</em> essential oils, warm basalt <em>Hot Stones</em>, or grounding <em>Reflexology</em> quiet anxiety and promote restorative sleep.'
+    sleep: '<strong>Therapist Tip for Deep Sleep &amp; Calm Mind:</strong> Organic <em>Aromatherapy</em> essential oils, warm basalt <em>Hot Stones</em>, or grounding <em>Reflexology</em> quiet a busy mind and support restorative rest.'
   };
 
   var filterBtns = document.querySelectorAll('.filter-pill');
