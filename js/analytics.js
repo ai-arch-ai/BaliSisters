@@ -9,7 +9,9 @@
 (function () {
   'use strict';
 
-  var GA_MEASUREMENT_ID = 'G-H89ST2WYME';
+  // GA4 is currently disabled (standby mode — zero external requests or cookies on live site).
+  // Paste a real 'G-XXXXXXXXXX' Measurement ID below whenever you create a new GA4 property.
+  var GA_MEASUREMENT_ID = '';
 
   var host = (window.location.hostname || '').toLowerCase();
   var isLocalTest =
