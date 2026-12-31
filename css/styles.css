@@ -1163,6 +1163,10 @@ p:last-child {
   margin: 2.25rem 0;
 }
 
+.story-photos .media-frame {
+  aspect-ratio: 4 / 3;
+}
+
 /* ==========================================================================
    Contact Page Cards, Studio Details & Map
    ========================================================================== */
@@ -1380,6 +1384,445 @@ p:last-child {
   font-weight: 600;
 }
 
+/* ==========================================================================
+   Real 171 Bondi Road Studio Spaces & Couples Room Showcase
+   ========================================================================== */
+.studio-spaces-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+  margin-top: 2rem;
+}
+
+.studio-space-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.studio-space-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--green-border);
+}
+
+.studio-space-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-cream);
+}
+
+.studio-space-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.studio-space-card:hover .studio-space-media img {
+  transform: scale(1.04);
+}
+
+.studio-space-body {
+  padding: 1.3rem 1.4rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.studio-space-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green-deeper);
+  background-color: var(--green-soft);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+.studio-space-body h3 {
+  font-size: 1.2rem;
+  margin: 0.15rem 0 0;
+}
+
+.studio-space-body p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin: 0;
+  flex: 1;
+}
+
+/* Couples Spotlight Banner Card */
+.couples-spotlight {
+  margin-top: 2.25rem;
+  background: linear-gradient(135deg, #f3f9f0 0%, var(--bg-cream) 100%);
+  border: 1px solid var(--green-border);
+  border-radius: var(--radius-lg);
+  padding: 1.85rem 1.6rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.couples-spotlight-media {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  box-shadow: var(--shadow-sm);
+}
+
+.couples-spotlight-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.couples-spotlight-content h3 {
+  font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+  margin-bottom: 0.55rem;
+}
+
+.couples-spotlight-content p {
+  color: var(--text-muted);
+  margin-bottom: 1.15rem;
+}
+
+/* Couples Page Pricing & How-to-Book Box */
+.duo-packages-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+.duo-package-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.duo-package-card.is-featured {
+  border-color: var(--green);
+  box-shadow: 0 12px 30px rgba(98, 177, 70, 0.12);
+}
+
+.duo-price-rows {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0.85rem 0 0;
+  border-top: 1px solid var(--border-light);
+  display: grid;
+  gap: 0.55rem;
+}
+
+.duo-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.96rem;
+}
+
+.duo-price-row strong {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--text-main);
+}
+
+.duo-card-book-link {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-warm);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.duo-card-book-link:hover {
+  color: var(--green-deeper);
+  text-decoration: underline;
+}
+
+/* Option A: 3-Step Visual Fresha "+ Add guest" Guide Card */
+.couples-fresha-guide {
+  background-color: var(--bg-white);
+  border: 1.5px solid var(--green-border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.25rem;
+  margin: 2.5rem auto 0;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.85rem;
+  align-items: center;
+}
+
+.fresha-guide-steps h3 {
+  font-size: clamp(1.42rem, 2.6vw, 1.8rem);
+  margin-bottom: 0.45rem;
+}
+
+.fresha-guide-lead {
+  color: var(--text-muted);
+  font-size: 0.97rem;
+  margin-bottom: 1.25rem;
+}
+
+.fresha-step-list {
+  list-style: none;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  display: grid;
+  gap: 0.95rem;
+}
+
+.fresha-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.fresha-step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--green);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.12rem;
+}
+
+.fresha-step-title {
+  display: block;
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.99rem;
+  margin-bottom: 0.16rem;
+}
+
+.fresha-step-desc {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.fresha-inline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  background-color: var(--bg-warm);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-pill);
+  padding: 0.04rem 0.5rem;
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.fresha-sameday-note {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 1.35rem;
+}
+
+.fresha-guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Crisp Visual Replica of Fresha's "Add guests and services" Screen */
+.fresha-ui-mockup {
+  background-color: #f6f6f4;
+  border: 1px solid #e3e3dd;
+  border-radius: 16px;
+  padding: 1.2rem 1.05rem;
+  box-shadow: inset 0 1px 0 #ffffff, 0 8px 22px rgba(32, 35, 29, 0.06);
+  font-family: var(--font-sans);
+}
+
+.fresha-mock-crumbs {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #72726c;
+  margin-bottom: 0.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.fresha-mock-title {
+  font-family: var(--font-sans);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #191918;
+  line-height: 1.2;
+  margin-bottom: 0.2rem;
+}
+
+.fresha-mock-sub {
+  font-size: 0.79rem;
+  color: #6e6e69;
+  margin-bottom: 0.85rem;
+}
+
+.fresha-mock-guest {
+  background-color: #ffffff;
+  border: 1px solid #e6e6e1;
+  border-radius: 12px;
+  padding: 0.7rem 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.55rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+}
+
+.fresha-mock-guest-left {
+  display: flex;
+  align-items: center;
+  gap: 0.68rem;
+  min-width: 0;
+}
+
+.fresha-mock-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #edeaff;
+  color: #5b43d6;
+  font-weight: 700;
+  font-size: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fresha-mock-avatar svg {
+  width: 17px;
+  height: 17px;
+}
+
+.fresha-mock-guest-name {
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: #191918;
+  line-height: 1.2;
+}
+
+.fresha-mock-guest-service {
+  font-size: 0.77rem;
+  color: #6b6b66;
+  line-height: 1.3;
+}
+
+.fresha-mock-options {
+  border: 1px solid #dcdcd6;
+  border-radius: 999px;
+  padding: 0.22rem 0.58rem;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #2b2b29;
+  background-color: #ffffff;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.fresha-mock-add-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.fresha-mock-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: #ffffff;
+  border: 2px solid var(--green);
+  border-radius: 999px;
+  padding: 0.32rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #191918;
+  box-shadow: 0 0 0 4px rgba(98, 177, 70, 0.16);
+}
+
+.fresha-mock-callout {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--green-deeper);
+}
+
+.fresha-mock-note-box {
+  margin-top: 0.85rem;
+  padding: 0.6rem 0.78rem;
+  background-color: #eef8ea;
+  border: 1px dashed var(--green);
+  border-radius: 10px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--green-deeper);
+}
+
+@media (min-width: 992px) {
+  .couples-fresha-guide {
+    grid-template-columns: 1.15fr 0.92fr;
+    padding: 2.35rem 2.5rem;
+    gap: 2.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .studio-spaces-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .duo-packages-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .couples-spotlight {
+    grid-template-columns: 0.95fr 1.25fr;
+    padding: 2rem 2.25rem;
+    gap: 2.25rem;
+  }
+}
+
 .footer-bottom a {
   color: #8fd476;
 }
@@ -1438,17 +1881,27 @@ p:last-child {
   }
 
   .brand-logo img {
-    height: 68px;
+    height: 64px;
   }
 
   .zodiac-emblem-btn {
-    width: 72px;
-    height: 72px;
-    margin-left: 0.25rem;
+    width: 66px;
+    height: 66px;
+    margin-left: 0.15rem;
   }
 
   .desktop-nav {
     display: block;
+  }
+
+  .desktop-nav .nav-list {
+    gap: 0.15rem;
+  }
+
+  .desktop-nav .nav-link {
+    padding: 0.45rem 0.62rem;
+    font-size: 0.89rem;
+    white-space: nowrap;
   }
 
   .menu-toggle,
@@ -1457,8 +1910,9 @@ p:last-child {
   }
 
   .header-book-btn {
-    padding: 0.72rem 1.55rem;
-    font-size: 0.9rem;
+    padding: 0.66rem 1.25rem;
+    font-size: 0.86rem;
+    white-space: nowrap;
   }
 
   .hero {
@@ -1473,5 +1927,31 @@ p:last-child {
   .footer-grid {
     grid-template-columns: 1.35fr 0.85fr 1fr 0.95fr;
     gap: 2.5rem;
+  }
+}
+
+@media (min-width: 1180px) {
+  .brand-logo img {
+    height: 68px;
+  }
+
+  .zodiac-emblem-btn {
+    width: 72px;
+    height: 72px;
+    margin-left: 0.25rem;
+  }
+
+  .desktop-nav .nav-list {
+    gap: 0.3rem;
+  }
+
+  .desktop-nav .nav-link {
+    padding: 0.48rem 0.82rem;
+    font-size: 0.95rem;
+  }
+
+  .header-book-btn {
+    padding: 0.72rem 1.5rem;
+    font-size: 0.9rem;
   }
 }
