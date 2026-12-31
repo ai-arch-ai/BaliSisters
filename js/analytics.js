@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  var GA_MEASUREMENT_ID = 'G-XXXXXXXXXX';
+  var GA_MEASUREMENT_ID = 'G-H89ST2WYME';
 
   var host = (window.location.hostname || '').toLowerCase();
   var isLocalTest =
@@ -87,7 +87,7 @@
     wrap.setAttribute('aria-label', 'GA4 Test Mode Event Inspector');
 
     var idStatus = hasRealId
-      ? GA_MEASUREMENT_ID + ' (Ready)'
+      ? GA_MEASUREMENT_ID + (forceLiveDebug ? ' (Sending LIVE debug hits to GA4)' : ' (Configured & Ready)')
       : GA_MEASUREMENT_ID + ' (Placeholder — paste your G- ID in js/analytics.js)';
 
     wrap.innerHTML =
@@ -235,12 +235,27 @@
 
     var pagePath = window.location.pathname || '/';
 
-    // Log initial page_view in local test inspector (Google gtag('config') sends page_view automatically in live mode)
-    if (isLocalTest && !shouldSendToGoogle) {
-      recordEvent('page_view', {
-        page_path: pagePath,
-        page_title: document.title
-      });
+    // Log initial page_view in local test inspector (Google gtag('config') sends page_view automatically when shouldSendToGoogle is true)
+    if (isLocalTest) {
+      if (!shouldSendToGoogle) {
+        recordEvent('page_view', {
+          page_path: pagePath,
+          page_title: document.title
+        });
+      } else if (inspectorLogList) {
+        eventCount += 1;
+        if (inspectorCountEl) inspectorCountEl.textContent = String(eventCount);
+        var li = document.createElement('li');
+        li.className = 'ga4-inspector-item';
+        li.innerHTML =
+          '<div class="ga4-inspector-ev">page_view (LIVE to GA4)</div>' +
+          '<div class="ga4-inspector-params">page_path: ' +
+          pagePath +
+          ' • Sent to ' +
+          GA_MEASUREMENT_ID +
+          '</div>';
+        inspectorLogList.insertBefore(li, inspectorLogList.firstChild);
+      }
     }
 
     // 1. Outbound Fresha Booking, Fresha Gift Vouchers, and Phone Call Clicks
